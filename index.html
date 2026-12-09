@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnoopyPink Aljabar - Media Pembelajaran Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Patrick Hand & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara interaksi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        comic: ['Patrick Hand', 'cursive'],
+                    },
+                    colors: {
+                        pinkbg: '#FFF0F6',
+                        pinksoft: '#FFE3EE',
+                        pinkpastel: '#FFB8D2',
+                        pinkmain: '#FF4D8D',
+                        pinkdark: '#C9185B',
+                        snoopyink: '#24141B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFF0F6;
+            background-image: radial-gradient(#F4A8C5 1.25px, transparent 1.25px);
+            background-size: 22px 22px;
+            color: #24141B;
+        }
+        /* Gaya kartu komik Snoopy Pink */
+        .comic-pink-card {
+            background: #FFFFFF;
+            border: 2.5px solid #24141B;
+            box-shadow: 5px 5px 0px #24141B;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .comic-pink-btn {
+            border: 2px solid #24141B;
+            box-shadow: 3px 3px 0px #24141B;
+            transition: all 0.15s ease;
+        }
+        .comic-pink-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #24141B;
+        }
+        .tab-pink-active {
+            background-color: #FF4D8D !important;
+            color: #FFFFFF !important;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #24141B;
+        }
+        .formula-pink {
+            background-color: #FFF5F9;
+            border: 2px dashed #FF4D8D;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pink-200">
+
+    <!-- Header & Navigasi -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b-[2.5px] border-snoopyink">
+        <div class="max-w-5xl mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                <!-- Brand + Ilustrasi SVG Snoopy Pink -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-pinksoft border-2 border-snoopyink flex items-center justify-center shadow-[3px_3px_0px_#24141B] shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-10 h-10">
+                            <!-- Kepala Snoopy nuansa pink lembut -->
+                            <path d="M28,42 C24,25 45,18 62,24 C78,29 88,42 82,54 C76,65 55,64 42,60 C32,57 30,50 28,42 Z" fill="#FFF8FB" stroke="#24141B" stroke-width="4.5" stroke-linejoin="round"/>
+                            <!-- Hidung gelap -->
+                            <circle cx="83" cy="45" r="6.5" fill="#24141B"/>
+                            <!-- Mata kecil -->
+                            <ellipse cx="58" cy="37" rx="2.5" ry="4" fill="#24141B"/>
+                            <!-- Alis tipis -->
+                            <path d="M53,29 Q58,26 62,29" fill="none" stroke="#24141B" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Telinga pink tua khas Snoopy Pink -->
+                            <path d="M36,42 C24,45 20,65 28,74 C35,80 44,70 43,55 C42,47 39,42 36,42 Z" fill="#FF7EB0" stroke="#24141B" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- Kalung pink cerah -->
+                            <path d="M40,61 L56,64" stroke="#FF4D8D" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-comic text-2xl md:text-3xl font-bold tracking-wide text-snoopyink">Snoopy<span class="text-pinkmain">Pink</span></h1>
+                            <span class="bg-pinksoft text-pinkdark text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-snoopyink">ALJABAR</span>
+                        </div>
+                        <p class="text-xs text-gray-600 font-medium">Media Pembelajaran Interaktif Matematika</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Tab -->
+                <nav class="flex flex-wrap justify-center gap-1.5 md:gap-2" id="navTabs">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="tab-btn comic-pink-btn tab-pink-active px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold bg-white text-snoopyink">
+                        🎀 Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="tab-btn comic-pink-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold bg-white text-snoopyink hover:bg-pink-100">
+                        📖 Materi Lengkap
+                    </button>
+                    <button onclick="switchTab('contoh')" id="tab-contoh" class="tab-btn comic-pink-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold bg-white text-snoopyink hover:bg-pink-100">
+                        ✏️ Contoh Soal
+                    </button>
+                    <button onclick="switchTab('latihan')" id="tab-latihan" class="tab-btn comic-pink-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold bg-white text-snoopyink hover:bg-pink-100">
+                        🎯 Latihan (15)
+                    </button>
+                    <button onclick="switchTab('refleksi')" id="tab-refleksi" class="tab-btn comic-pink-btn px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold bg-white text-snoopyink hover:bg-pink-100">
+                        💖 Refleksi
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. BERANDA & TUJUAN PEMBELAJARAN -->
+        <section id="sec-tujuan" class="tab-section space-y-6">
+            <div class="comic-pink-card rounded-3xl p-6 md:p-8 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-4 flex-1">
+                        <div class="inline-flex items-center gap-2 bg-pinksoft px-3.5 py-1 rounded-full border-2 border-snoopyink text-xs font-extrabold text-pinkdark">
+                            <span>🩷 Snoopy Pink berkata:</span>
+                            <span>"Variabel, koefisien, & faktorisasi itu asik!"</span>
+                        </div>
+                        <h2 class="font-comic text-3xl md:text-4xl font-bold text-snoopyink">Tujuan Pembelajaran Aljabar</h2>
+                        <p class="text-sm md:text-base text-gray-700 leading-relaxed">
+                            Halo! Di edisi <strong>Snoopy Pink</strong> kali ini, kita akan mempelajari dasar hingga teknik penting dalam <strong>Aljabar</strong>. Setelah menyelesaikan media ini, kamu diharapkan mampu:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="p-4 rounded-2xl bg-pinkbg border-2 border-snoopyink flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-pinkmain text-white font-bold flex items-center justify-center shrink-0 border border-snoopyink text-xs">1</span>
+                                <p class="text-xs md:text-sm font-medium text-gray-800">Mengidentifikasi unsur bentuk aljabar seperti <strong>variabel, koefisien, konstanta,</strong> dan <strong>suku sejenis</strong>.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pinkbg border-2 border-snoopyink flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-pinkpastel text-snoopyink font-bold flex items-center justify-center shrink-0 border border-snoopyink text-xs">2</span>
+                                <p class="text-xs md:text-sm font-medium text-gray-800">Melakukan <strong>operasi hitung bentuk aljabar</strong> (penjumlahan, pengurangan, perkalian, dan pembagian) secara tepat.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pinkbg border-2 border-snoopyink flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-pinkpastel text-snoopyink font-bold flex items-center justify-center shrink-0 border border-snoopyink text-xs">3</span>
+                                <p class="text-xs md:text-sm font-medium text-gray-800">Menerapkan <strong>identitas aljabar</strong> serta <strong>pemfaktoran</strong> untuk menyederhanakan ekspresi aljabar.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pinkbg border-2 border-snoopyink flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-pinkmain text-white font-bold flex items-center justify-center shrink-0 border border-snoopyink text-xs">4</span>
+                                <p class="text-xs md:text-sm font-medium text-gray-800">Menyelesaikan <strong>persamaan linear & kuadrat</strong> serta soal cerita kontekstual aljabar.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex flex-wrap gap-3">
+                            <button onclick="switchTab('materi')" class="comic-pink-btn bg-pinkmain text-white font-bold px-6 py-3 rounded-2xl text-sm hover:bg-pinkdark">
+                                📖 Mulai Baca Materi
+                            </button>
+                            <button onclick="switchTab('latihan')" class="comic-pink-btn bg-pinksoft text-snoopyink font-bold px-6 py-3 rounded-2xl text-sm hover:bg-pinkpastel">
+                                🎯 Langsung Latihan 15 Soal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi SVG Rumah Pink Snoopy -->
+                    <div class="w-48 md:w-56 shrink-0 flex flex-col items-center">
+                        <svg viewBox="0 0 200 190" class="w-full h-auto drop-shadow-sm">
+                            <line x1="10" y1="175" x2="190" y2="175" stroke="#24141B" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Badan Rumah Pink -->
+                            <polygon points="45,95 155,95 162,175 38,175" fill="#FF85B3" stroke="#24141B" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- Lubang pintu -->
+                            <path d="M82,175 L82,132 C82,118 118,118 118,132 L118,175 Z" fill="#24141B"/>
+                            <!-- Atap Hot Pink -->
+                            <polygon points="100,45 25,98 175,98" fill="#FF4D8D" stroke="#24141B" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- Garis papan kayu -->
+                            <line x1="42" y1="120" x2="82" y2="120" stroke="#24141B" stroke-width="2.5"/>
+                            <line x1="118" y1="120" x2="158" y2="120" stroke="#24141B" stroke-width="2.5"/>
+                            <line x1="40" y1="148" x2="82" y2="148" stroke="#24141B" stroke-width="2.5"/>
+                            <line x1="118" y1="148" x2="160" y2="148" stroke="#24141B" stroke-width="2.5"/>
+                            <!-- Snoopy Pink santai di atap -->
+                            <g transform="translate(65, 16)">
+                                <rect x="12" y="18" width="46" height="14" rx="7" fill="#FFF8FB" stroke="#24141B" stroke-width="3.5"/>
+                                <path d="M12,24 L6,12 C12,10 16,14 16,22" fill="#FFF8FB" stroke="#24141B" stroke-width="3.5"/>
+                                <path d="M52,18 C52,6 68,4 74,12 C79,19 72,28 58,28 Z" fill="#FFF8FB" stroke="#24141B" stroke-width="3.5"/>
+                                <circle cx="65" cy="6" r="4" fill="#24141B"/>
+                                <ellipse cx="56" cy="22" rx="4" ry="7" fill="#FF7EB0"/>
+                            </g>
+                            <!-- Aksen lingkaran pastel -->
+                            <circle cx="155" cy="78" r="6" fill="#FFE3EE" stroke="#24141B" stroke-width="2.5"/>
+                        </svg>
+                        <span class="font-comic text-sm text-pinkdark mt-1">"Satukan suku yang sejenis dulu ya!"</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MATERI LENGKAP ALJABAR -->
+        <section id="sec-materi" class="tab-section hidden space-y-4">
+            <div class="comic-pink-card rounded-3xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b-2 border-pink-100 pb-3">
+                    <div>
+                        <h2 class="font-comic text-3xl font-bold text-snoopyink">📖 Materi Lengkap Aljabar</h2>
+                        <p class="text-xs md:text-sm text-gray-600">Klik setiap kartu materi di bawah ini untuk membuka penjelasan konsep dan rumus aljabar.</p>
+                    </div>
+                    <span class="bg-pinksoft border-2 border-snoopyink px-3 py-1 rounded-xl text-xs font-bold text-pinkdark self-start">5 Topik Inti</span>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Topik 1 -->
+                    <div class="border-2 border-snoopyink rounded-2xl overflow-hidden bg-white">
+                        <button onclick="toggleAcc(1)" class="w-full flex items-center justify-between p-4 bg-pinkbg hover:bg-pinksoft text-left font-bold text-snoopyink transition">
+                            <span class="flex items-center gap-2"><span class="bg-pinkmain text-white text-xs px-2 py-0.5 rounded-md border border-snoopyink">01</span> Unsur-Unsur Bentuk Aljabar</span>
+                            <span id="acc-icon-1" class="font-comic text-2xl font-bold">−</span>
+                        </button>
+                        <div id="acc-body-1" class="p-4 text-sm text-gray-700 space-y-2 border-t-2 border-snoopyink">
+                            <p>Pada bentuk aljabar seperti <strong>5x² − 3x + 8</strong>, terdapat beberapa unsur penting:</p>
+                            <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-sm">
+                                <li><strong>Variabel:</strong> Simbol/huruf yang mewakili nilai yang belum diketahui (misalnya <em>x</em> atau <em>x²</em>).</li>
+                                <li><strong>Koefisien:</strong> Bilangan yang menempel di depan variabel (pada 5x² − 3x + 8, koefisien x² adalah <strong>5</strong> dan koefisien x adalah <strong>−3</strong>).</li>
+                                <li><strong>Konstanta (Suku Tetap):</strong> Bilangan tetap yang tidak memiliki variabel (pada contoh di atas adalah <strong>8</strong>).</li>
+                                <li><strong>Suku Sejenis:</strong> Suku-suku yang memiliki variabel dan pangkat variabel yang sama persis, contohnya <strong>4xy</strong> dan <strong>−9xy</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Topik 2 -->
+                    <div class="border-2 border-snoopyink rounded-2xl overflow-hidden bg-white">
+                        <button onclick="toggleAcc(2)" class="w-full flex items-center justify-between p-4 bg-pinkbg hover:bg-pinksoft text-left font-bold text-snoopyink transition">
+                            <span class="flex items-center gap-2"><span class="bg-pinkpastel text-snoopyink text-xs px-2 py-0.5 rounded-md border border-snoopyink">02</span> Operasi Penjumlahan, Pengurangan & Perkalian Aljabar</span>
+                            <span id="acc-icon-2" class="font-comic text-2xl font-bold">+</span>
+                        </button>
+                        <div id="acc-body-2" class="hidden p-4 text-sm text-gray-700 space-y-2 border-t-2 border-snoopyink">
+                            <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-sm">
+                                <li><strong>Penjumlahan & Pengurangan:</strong> Hanya dapat dilakukan pada <strong>suku-suku sejenis</strong> dengan menjumlahkan atau mengurangkan koefisiennya. Contoh: <code>7a − 2b + 3a + 5b = 10a + 3b</code>.</li>
+                                <li><strong>Perkalian Suku:</strong> Kalikan koefisien dengan koefisien, dan jumlahkan pangkat pada variabel yang sama (<code>x<sup>m</sup> &middot; x<sup>n</sup> = x<sup>m+n</sup></code>).</li>
+                                <li><strong>Sifat Distributif:</strong> <code>a(b + c) = ab + ac</code> dan <code>(a + b)(c + d) = ac + ad + bc + bd</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Topik 3 -->
+                    <div class="border-2 border-snoopyink rounded-2xl overflow-hidden bg-white">
+                        <button onclick="toggleAcc(3)" class="w-full flex items-center justify-between p-4 bg-pinkbg hover:bg-pinksoft text-left font-bold text-snoopyink transition">
+                            <span class="flex items-center gap-2"><span class="bg-pinkmain text-white text-xs px-2 py-0.5 rounded-md border border-snoopyink">03</span> Rumus Identitas Aljabar Penting</span>
+                            <span id="acc-icon-3" class="font-comic text-2xl font-bold">+</span>
+                        </button>
+                        <div id="acc-body-3" class="hidden p-4 text-sm text-gray-700 space-y-2 border-t-2 border-snoopyink">
+                            <p>Menghafal pola identitas aljabar akan mempercepat perhitungan:</p>
+                            <div class="formula-pink p-3 rounded-xl space-y-1.5 text-xs md:text-sm font-semibold text-snoopyink">
+                                <p>&bull; (a + b)&sup2; = a&sup2; + 2ab + b&sup2;</p>
+                                <p>&bull; (a &minus; b)&sup2; = a&sup2; &minus; 2ab + b&sup2;</p>
+                                <p>&bull; a&sup2; &minus; b&sup2; = (a + b)(a &minus; b) &nbsp;<em>(Selisih Dua Kuadrat)</em></p>
+                                <p>&bull; (x + p)(x + q) = x&sup2; + (p + q)x + pq</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topik 4 -->
+                    <div class="border-2 border-snoopyink rounded-2xl overflow-hidden bg-white">
+                        <button onclick="toggleAcc(4)" class="w-full flex items-center justify-between p-4 bg-pinkbg hover:bg-pinksoft text-left font-bold text-snoopyink transition">
+                            <span class="flex items-center gap-2"><span class="bg-pinkpastel text-snoopyink text-xs px-2 py-0.5 rounded-md border border-snoopyink">04</span> Pemfaktoran & Penyederhanaan Pecahan Aljabar</span>
+                            <span id="acc-icon-4" class="font-comic text-2xl font-bold">+</span>
+                        </button>
+                        <div id="acc-body-4" class="hidden p-4 text-sm text-gray-700 space-y-2 border-t-2 border-snoopyink">
+                            <p><strong>Pemfaktoran</strong> adalah mengubah bentuk penjumlahan/pengurangan suku menjadi bentuk perkalian faktor-faktornya.</p>
+                            <p class="text-xs md:text-sm">Contoh: <code>x&sup2; &minus; 9 = (x + 3)(x &minus; 3)</code>, sehingga <code>(x&sup2; &minus; 9) / (x &minus; 3) = x + 3</code> (untuk <code>x &ne; 3</code>).</p>
+                        </div>
+                    </div>
+
+                    <!-- Topik 5 -->
+                    <div class="border-2 border-snoopyink rounded-2xl overflow-hidden bg-white">
+                        <button onclick="toggleAcc(5)" class="w-full flex items-center justify-between p-4 bg-pinkbg hover:bg-pinksoft text-left font-bold text-snoopyink transition">
+                            <span class="flex items-center gap-2"><span class="bg-pinkmain text-white text-xs px-2 py-0.5 rounded-md border border-snoopyink">05</span> Persamaan Linear & Bentuk Kuadrat</span>
+                            <span id="acc-icon-5" class="font-comic text-2xl font-bold">+</span>
+                        </button>
+                        <div id="acc-body-5" class="hidden p-4 text-sm text-gray-700 space-y-2 border-t-2 border-snoopyink">
+                            <p class="text-xs md:text-sm">Untuk menyelesaikan persamaan linear satu variabel seperti <code>ax + b = c</code>, pindahkan konstanta ke ruas kanan lalu bagi dengan koefisien variabel (<code>x = (c &minus; b) / a</code>).</p>
+                            <p class="text-xs md:text-sm">Pada persamaan kuadrat <code>ax&sup2; + bx + c = 0</code>, kita dapat mencari akar-akarnya dengan memfaktorkan atau menggunakan rumus abc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CONTOH SOAL & PEMBAHASAN -->
+        <section id="sec-contoh" class="tab-section hidden space-y-4">
+            <div class="comic-pink-card rounded-3xl p-6 space-y-5">
+                <div class="border-b-2 border-pink-100 pb-3">
+                    <h2 class="font-comic text-3xl font-bold text-snoopyink">✏️ Contoh Soal & Pembahasan</h2>
+                    <p class="text-xs md:text-sm text-gray-600">Pelajari contoh soal aljabar berikut sebelum mengerjakan 15 latihan soal!</p>
+                </div>
+
+                <!-- Contoh 1 -->
+                <div class="p-5 rounded-2xl border-2 border-snoopyink bg-white space-y-2">
+                    <span class="bg-pinksoft text-pinkdark border border-snoopyink text-xs font-extrabold px-2.5 py-1 rounded-lg">Contoh 1 &bull; Penyederhanaan Suku Sejenis</span>
+                    <p class="font-semibold text-gray-900 pt-1">Sederhanakan bentuk aljabar 4(2x − 3y) − 2(x − 5y)!</p>
+                    <button onclick="toggleSol(1)" class="comic-pink-btn bg-pinkbg hover:bg-pinksoft text-xs font-bold px-3.5 py-2 rounded-xl">
+                        🎀 Lihat / Sembunyikan Pembahasan
+                    </button>
+                    <div id="sol-1" class="hidden mt-3 p-4 rounded-xl bg-pinkbg border-2 border-dashed border-snoopyink text-sm space-y-1">
+                        <p><strong>Langkah 1 (Kalikan ke dalam tanda kurung):</strong></p>
+                        <p>4(2x − 3y) − 2(x − 5y) = (8x − 12y) − (2x − 10y)</p>
+                        <p><strong>Langkah 2 (Kelompokkan suku sejenis):</strong></p>
+                        <p>= 8x − 12y − 2x + 10y = (8x − 2x) + (−12y + 10y) = <strong>6x − 2y</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Contoh 2 -->
+                <div class="p-5 rounded-2xl border-2 border-snoopyink bg-white space-y-2">
+                    <span class="bg-pinkmain text-white border border-snoopyink text-xs font-extrabold px-2.5 py-1 rounded-lg">Contoh 2 &bull; Identitas & Pemfaktoran</span>
+                    <p class="font-semibold text-gray-900 pt-1">Jika x + y = 7 dan x − y = 3, tentukan nilai dari x² − y²!</p>
+                    <button onclick="toggleSol(2)" class="comic-pink-btn bg-pinkbg hover:bg-pinksoft text-xs font-bold px-3.5 py-2 rounded-xl">
+                        🎀 Lihat / Sembunyikan Pembahasan
+                    </button>
+                    <div id="sol-2" class="hidden mt-3 p-4 rounded-xl bg-pinkbg border-2 border-dashed border-snoopyink text-sm space-y-1">
+                        <p>Gunakan rumus selisih dua kuadrat: <strong>x² − y² = (x + y)(x − y)</strong>.</p>
+                        <p class="font-bold text-pinkdark">Substitusikan nilainya: (7) × (3) = 21.</p>
+                    </div>
+                </div>
+
+                <!-- Contoh 3 -->
+                <div class="p-5 rounded-2xl border-2 border-snoopyink bg-white space-y-2">
+                    <span class="bg-pinksoft text-pinkdark border border-snoopyink text-xs font-extrabold px-2.5 py-1 rounded-lg">Contoh 3 &bull; Persamaan Linear</span>
+                    <p class="font-semibold text-gray-900 pt-1">Tentukan nilai x yang memenuhi persamaan 5x − 7 = 2x + 11!</p>
+                    <button onclick="toggleSol(3)" class="comic-pink-btn bg-pinkbg hover:bg-pinksoft text-xs font-bold px-3.5 py-2 rounded-xl">
+                        🎀 Lihat / Sembunyikan Pembahasan
+                    </button>
+                    <div id="sol-3" class="hidden mt-3 p-4 rounded-xl bg-pinkbg border-2 border-dashed border-snoopyink text-sm space-y-1">
+                        <p>5x − 2x = 11 + 7</p>
+                        <p>3x = 18</p>
+                        <p class="font-bold text-pinkdark">x = 18 / 3 = 6.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LATIHAN SOAL INTERAKTIF (15 SOAL) -->
+        <section id="sec-latihan" class="tab-section hidden space-y-5">
+            <div class="comic-pink-card rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-comic text-2xl md:text-3xl font-bold text-snoopyink">🎯 Latihan Soal Aljabar (15 Soal)</h2>
+                    <p class="text-xs md:text-sm text-gray-600">Pilih jawaban A, B, C, D, atau E. Klik <strong>Selesai & Cek Nilai</strong> untuk melihat skor dan pembahasan.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="answeredCounter" class="bg-pinksoft text-pinkdark border-2 border-snoopyink px-3.5 py-2 rounded-2xl text-xs font-extrabold">
+                        Terjawab: 0 / 15
+                    </span>
+                    <button onclick="resetQuiz()" class="comic-pink-btn bg-white hover:bg-pink-50 px-3.5 py-2 rounded-2xl text-xs font-bold">
+                        🔄 Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi Nomor Soal (1 - 15) -->
+            <div class="comic-pink-card rounded-3xl p-4">
+                <p class="text-xs font-bold text-gray-500 mb-2">Navigasi Nomor Soal:</p>
+                <div id="questionNavGrid" class="grid grid-cols-5 sm:grid-cols-15 gap-1.5">
+                    <!-- Tombol 1-15 di-generate via JS -->
+                </div>
+            </div>
+
+            <!-- Kartu Soal Aktif -->
+            <div id="quizCardContainer" class="comic-pink-card rounded-3xl p-6 md:p-8 space-y-5">
+                <div class="flex items-center justify-between border-b-2 border-pink-100 pb-3">
+                    <span id="qNumberBadge" class="bg-pinkmain text-white border-2 border-snoopyink px-3.5 py-1 rounded-full text-xs font-extrabold">
+                        Soal No. 1 dari 15
+                    </span>
+                    <span id="qCategoryBadge" class="bg-pinkbg border border-snoopyink px-3 py-1 rounded-full text-xs font-bold text-pinkdark">
+                        Unsur Aljabar
+                    </span>
+                </div>
+
+                <p id="qPromptText" class="text-base md:text-lg font-bold text-snoopyink leading-relaxed"></p>
+
+                <div id="qOptionsList" class="space-y-2.5"></div>
+
+                <div id="qExplanationBox" class="hidden p-4 rounded-2xl border-2 border-snoopyink bg-pinkbg text-sm space-y-1">
+                    <p class="font-extrabold text-pinkdark">🎀 Pembahasan Snoopy Pink:</p>
+                    <p id="qExplanationText" class="text-gray-800"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-pink-100">
+                    <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="comic-pink-btn bg-white hover:bg-pink-50 px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold disabled:opacity-40">
+                        ⬅️ Sebelumnya
+                    </button>
+
+                    <button id="btnSubmitQuiz" onclick="submitAllQuiz()" class="comic-pink-btn bg-pinkmain hover:bg-pinkdark text-white px-5 py-2.5 rounded-xl text-xs md:text-sm font-extrabold">
+                        ✅ Selesai & Cek Nilai
+                    </button>
+
+                    <button id="btnNextQ" onclick="navigateQuestion(1)" class="comic-pink-btn bg-pinksoft hover:bg-pinkpastel px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold disabled:opacity-40">
+                        Selanjutnya ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Hasil Akhir Skor -->
+            <div id="quizResultBanner" class="hidden comic-pink-card rounded-3xl p-6 md:p-8 bg-white text-center space-y-4">
+                <div class="inline-block bg-pinksoft text-pinkdark border-2 border-snoopyink px-4 py-1 rounded-full text-xs font-extrabold">
+                    🏆 HASIL EVALUASI ALJABAR
+                </div>
+                <h3 id="resultHeadline" class="font-comic text-3xl md:text-4xl font-bold text-snoopyink">Keren!</h3>
+                <div class="flex justify-center gap-4">
+                    <div class="px-6 py-4 rounded-2xl border-2 border-snoopyink bg-pinkbg">
+                        <span class="block text-xs font-bold text-gray-500">SKOR AKHIR</span>
+                        <span id="finalScoreValue" class="font-comic text-5xl font-bold text-pinkmain">0</span>
+                    </div>
+                    <div class="px-6 py-4 rounded-2xl border-2 border-snoopyink bg-pinkbg">
+                        <span class="block text-xs font-bold text-gray-500">JAWABAN BENAR</span>
+                        <span id="finalCorrectCount" class="font-comic text-5xl font-bold text-snoopyink">0/15</span>
+                    </div>
+                </div>
+                <p id="resultMessage" class="text-sm text-gray-700 max-w-lg mx-auto"></p>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <button onclick="switchTab('refleksi')" class="comic-pink-btn bg-pinkmain text-white font-bold px-6 py-3 rounded-2xl text-sm">
+                        💖 Lanjut ke Refleksi Diri
+                    </button>
+                    <button onclick="resetQuiz()" class="comic-pink-btn bg-white text-snoopyink font-bold px-5 py-3 rounded-2xl text-sm">
+                        🔄 Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. REFLEKSI PEMBELAJARAN -->
+        <section id="sec-refleksi" class="tab-section hidden">
+            <div class="comic-pink-card rounded-3xl p-6 md:p-8 max-w-3xl mx-auto space-y-6">
+                <div class="text-center space-y-1">
+                    <span class="inline-block bg-pinksoft text-pinkdark border-2 border-snoopyink px-3 py-0.5 rounded-full text-xs font-extrabold">💖 REFLEKSI AKHIR</span>
+                    <h2 class="font-comic text-3xl font-bold text-snoopyink">Refleksi Belajar Bersama Snoopy Pink</h2>
+                    <p class="text-xs md:text-sm text-gray-600">Isi refleksi di bawah ini untuk mencetak kartu ringkasan belajarmu.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs md:text-sm font-extrabold text-snoopyink mb-1">Nama Siswa & Kelas:</label>
+                        <input type="text" id="refName" placeholder="Contoh: Maya Sari - VII B / X MIPA 1" class="w-full px-4 py-2.5 rounded-xl border-2 border-snoopyink focus:bg-pinkbg focus:outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs md:text-sm font-extrabold text-snoopyink mb-2">1. Bagaimana tingkat pemahamanmu pada materi Aljabar hari ini?</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="moodSelector">
+                            <button type="button" onclick="pickMood(this, '🩷 Sangat Paham & Mantap!')" class="mood-option comic-pink-btn bg-pinksoft p-3 rounded-2xl text-xs font-bold text-center hover:bg-pinkpastel">
+                                🩷 Sangat Paham
+                            </button>
+                            <button type="button" onclick="pickMood(this, '🎀 Cukup Paham')" class="mood-option comic-pink-btn bg-white p-3 rounded-2xl text-xs font-bold text-center hover:bg-pink-50">
+                                🎀 Cukup Paham
+                            </button>
+                            <button type="button" onclick="pickMood(this, '🤔 Perlu Latihan Lagi')" class="mood-option comic-pink-btn bg-white p-3 rounded-2xl text-xs font-bold text-center hover:bg-pink-50">
+                                🤔 Perlu Latihan
+                            </button>
+                            <button type="button" onclick="pickMood(this, '😵 Masih Bingung')" class="mood-option comic-pink-btn bg-white p-3 rounded-2xl text-xs font-bold text-center hover:bg-pink-50">
+                                😵 Masih Bingung
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs md:text-sm font-extrabold text-snoopyink mb-1">2. Bagian aljabar mana yang paling mudah kamu pahami?</label>
+                        <textarea id="refEasy" rows="2" placeholder="Contoh: Menyederhanakan suku-suku sejenis dan menyelesaikan persamaan linear..." class="w-full px-4 py-2.5 rounded-xl border-2 border-snoopyink focus:bg-pinkbg focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs md:text-sm font-extrabold text-snoopyink mb-1">3. Apa satu hal baru yang kamu pelajari hari ini?</label>
+                        <textarea id="refTakeaway" rows="2" placeholder="Contoh: Menggunakan rumus selisih dua kuadrat untuk menghitung cepat..." class="w-full px-4 py-2.5 rounded-xl border-2 border-snoopyink focus:bg-pinkbg focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <button onclick="createReflectionSummary()" class="w-full comic-pink-btn bg-pinkmain hover:bg-pinkdark text-white font-extrabold py-3.5 rounded-2xl text-sm">
+                        💖 Tampilkan Kartu Refleksi Snoopy Pink
+                    </button>
+                </div>
+
+                <!-- Output Kartu Refleksi -->
+                <div id="reflectionOutput" class="hidden p-5 rounded-2xl border-[2.5px] border-snoopyink bg-pinkbg space-y-2">
+                    <div class="flex items-center justify-between border-b-2 border-snoopyink pb-2">
+                        <span class="font-comic text-xl font-bold text-snoopyink">🩷 Kartu Refleksi Aljabar</span>
+                        <span class="bg-pinkmain text-white border border-snoopyink px-3 py-0.5 rounded-full text-xs font-extrabold">
+                            Skor Latihan: <span id="refScoreShow">Belum Dikerjakan</span>
+                        </span>
+                    </div>
+                    <p class="text-sm"><strong>Nama:</strong> <span id="resName">-</span></p>
+                    <p class="text-sm"><strong>Status Pemahaman:</strong> <span id="resMood">-</span></p>
+                    <p class="text-sm"><strong>Materi Dikuasai:</strong> <span id="resEasy">-</span></p>
+                    <p class="text-sm"><strong>Catatan Penting:</strong> <span id="resTakeaway">-</span></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t-2 border-snoopyink py-4 text-center text-xs font-semibold text-gray-600">
+        SnoopyPink Aljabar &bull; Media Pembelajaran Interaktif Matematika Tema Snoopy Pink 🎀
+    </footer>
+
+    <!-- JAVASCRIPT LOGIKA MEDIA PEMBELAJARAN & 15 SOAL ALJABAR -->
+    <script>
+        let synth = null;
+        function playClickSound(note = "C5") {
+            try {
+                if (!synth && typeof Tone !== 'undefined') {
+                    synth = new Tone.Synth().toDestination();
+                    synth.volume.value = -12;
+                }
+                if (synth) {
+                    if (Tone.context.state !== 'running') Tone.start();
+                    synth.triggerAttackRelease(note, "32n");
+                }
+            } catch (e) {}
+        }
+
+        function switchTab(tabId) {
+            playClickSound("E5");
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-pink-active');
+            });
+            document.getElementById('tab-' + tabId).classList.add('tab-pink-active');
+
+            if (tabId === 'refleksi') {
+                document.getElementById('refScoreShow').innerText = isQuizSubmitted ? `${lastCalculatedScore} / 100` : 'Belum Dikerjakan';
+            }
+        }
+
+        function toggleAcc(id) {
+            playClickSound("D5");
+            const body = document.getElementById('acc-body-' + id);
+            const icon = document.getElementById('acc-icon-' + id);
+            if (body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                icon.innerText = '−';
+            } else {
+                body.classList.add('hidden');
+                icon.innerText = '+';
+            }
+        }
+
+        function toggleSol(id) {
+            playClickSound("G5");
+            document.getElementById('sol-' + id).classList.toggle('hidden');
+        }
+
+        // ==========================================
+        // DATA 15 SOAL LATIHAN ALJABAR
+        // ==========================================
+        const algebraQuestions = [
+            {
+                category: "Unsur Aljabar",
+                q: "1. Pada bentuk aljabar 6x² − 4xy + 9y − 12, konstanta dari bentuk aljabar tersebut adalah...",
+                options: [
+                    "A. 6",
+                    "B. −4",
+                    "C. 9",
+                    "D. −12",
+                    "E. 12"
+                ],
+                answer: 3,
+                explanation: "Konstanta adalah suku tetap yang tidak memiliki variabel, yaitu −12."
+            },
+            {
+                category: "Suku Sejenis",
+                q: "2. Bentuk sederhana dari 5a + 3b − 2a + 6b adalah...",
+                options: [
+                    "A. 3a + 9b",
+                    "B. 7a + 9b",
+                    "C. 3a − 3b",
+                    "D. 7a + 3b",
+                    "E. 8a + 4b"
+                ],
+                answer: 0,
+                explanation: "(5a − 2a) + (3b + 6b) = 3a + 9b."
+            },
+            {
+                category: "Operasi Aljabar",
+                q: "3. Hasil dari 3(2p − 4q) + 2(p + 5q) adalah...",
+                options: [
+                    "A. 8p + 2q",
+                    "B. 8p − 2q",
+                    "C. 6p + 2q",
+                    "D. 8p + 22q",
+                    "E. 5p + q"
+                ],
+                answer: 1,
+                explanation: "(6p − 12q) + (2p + 10q) = (6p + 2p) + (−12q + 10q) = 8p − 2q."
+            },
+            {
+                category: "Perkalian Aljabar",
+                q: "4. Hasil perkalian dari (x + 5)(x − 3) adalah...",
+                options: [
+                    "A. x² − 15",
+                    "B. x² + 8x − 15",
+                    "C. x² + 2x − 15",
+                    "D. x² − 2x − 15",
+                    "E. x² + 2x + 15"
+                ],
+                answer: 2,
+                explanation: "x·x + x(−3) + 5·x + 5(−3) = x² − 3x + 5x − 15 = x² + 2x − 15."
+            },
+            {
+                category: "Kuadrat Binomial",
+                q: "5. Bentuk penjabaran dari (2x − 3)² adalah...",
+                options: [
+                    "A. 4x² − 9",
+                    "B. 4x² + 9",
+                    "C. 4x² − 6x + 9",
+                    "D. 4x² − 12x + 9",
+                    "E. 2x² − 12x + 9"
+                ],
+                answer: 3,
+                explanation: "(2x)² − 2(2x)(3) + (−3)² = 4x² − 12x + 9."
+            },
+            {
+                category: "Selisih Dua Kuadrat",
+                q: "6. Hasil dari (4x + 5)(4x − 5) adalah...",
+                options: [
+                    "A. 16x² − 25",
+                    "B. 16x² + 25",
+                    "C. 8x² − 25",
+                    "D. 16x² − 40x − 25",
+                    "E. 4x² − 25"
+                ],
+                answer: 0,
+                explanation: "Menggunakan pola (a + b)(a − b) = a² − b², diperoleh (4x)² − 5² = 16x² − 25."
+            },
+            {
+                category: "Substitusi Nilai",
+                q: "7. Jika a = 3 dan b = −2, maka nilai dari 2a² − 3ab + b² adalah...",
+                options: [
+                    "A. 24",
+                    "B. 36",
+                    "C. 40",
+                    "D. 42",
+                    "E. 44"
+                ],
+                answer: 2,
+                explanation: "2(3)² − 3(3)(−2) + (−2)² = 2(9) + 18 + 4 = 18 + 18 + 4 = 40."
+            },
+            {
+                category: "Pemfaktoran",
+                q: "8. Bentuk pemfaktoran dari x² + 7x + 12 adalah...",
+                options: [
+                    "A. (x + 2)(x + 6)",
+                    "B. (x + 3)(x + 4)",
+                    "C. (x − 3)(x − 4)",
+                    "D. (x + 12)(x + 1)",
+                    "E. (x − 2)(x + 6)"
+                ],
+                answer: 1,
+                explanation: "Cari dua bilangan yang jika dikali hasilnya 12 dan jika dijumlahkan hasilnya 7, yaitu 3 dan 4: (x + 3)(x + 4)."
+            },
+            {
+                category: "Pemfaktoran",
+                q: "9. Bentuk pemfaktoran dari x² − 5x − 14 adalah...",
+                options: [
+                    "A. (x − 7)(x + 2)",
+                    "B. (x + 7)(x − 2)",
+                    "C. (x − 14)(x + 1)",
+                    "D. (x − 7)(x − 2)",
+                    "E. (x + 14)(x − 1)"
+                ],
+                answer: 0,
+                explanation: "Dua bilangan yang hasil kalinya −14 dan jumlahnya −5 adalah −7 dan +2, sehingga (x − 7)(x + 2)."
+            },
+            {
+                category: "Persamaan Linear",
+                q: "10. Penyelesaian dari persamaan 4x + 9 = 2x + 21 adalah x = ...",
+                options: [
+                    "A. 3",
+                    "B. 4",
+                    "C. 5",
+                    "D. 6",
+                    "E. 8"
+                ],
+                answer: 3,
+                explanation: "4x − 2x = 21 − 9 ⇒ 2x = 12 ⇒ x = 6."
+            },
+            {
+                category: "Persamaan Linear",
+                q: "11. Nilai x yang memenuhi 3(2x − 1) = 15 adalah...",
+                options: [
+                    "A. 2",
+                    "B. 3",
+                    "C. 4",
+                    "D. 5",
+                    "E. 8"
+                ],
+                answer: 1,
+                explanation: "6x − 3 = 15 ⇒ 6x = 18 ⇒ x = 3."
+            },
+            {
+                category: "Pecahan Aljabar",
+                q: "12. Bentuk sederhana dari (x² − 16) / (x + 4) untuk x ≠ −4 adalah...",
+                options: [
+                    "A. x + 4",
+                    "B. x − 4",
+                    "C. x − 16",
+                    "D. 4 − x",
+                    "E. x + 16"
+                ],
+                answer: 1,
+                explanation: "x² − 16 = (x + 4)(x − 4). Bagi dengan (x + 4), hasilnya adalah x − 4."
+            },
+            {
+                category: "Identitas Aljabar",
+                q: "13. Diketahui x + y = 10 dan xy = 21. Nilai dari x² + y² adalah...",
+                options: [
+                    "A. 58",
+                    "B. 79",
+                    "C. 100",
+                    "D. 121",
+                    "E. 142"
+                ],
+                answer: 0,
+                explanation: "x² + y² = (x + y)² − 2xy = 10² − 2(21) = 100 − 42 = 58."
+            },
+            {
+                category: "Persamaan Kuadrat",
+                q: "14. Akar-akar dari persamaan kuadrat x² − 9x + 20 = 0 adalah...",
+                options: [
+                    "A. x = −4 atau x = −5",
+                    "B. x = 2 atau x = 10",
+                    "C. x = 4 atau x = 5",
+                    "D. x = −4 atau x = 5",
+                    "E. x = 1 atau x = 20"
+                ],
+                answer: 2,
+                explanation: "(x − 4)(x − 5) = 0 ⇒ x = 4 atau x = 5."
+            },
+            {
+                category: "Soal Cerita Aljabar",
+                q: "15. Snoopy Pink membeli 3 buku tulis seharga x rupiah dan 2 pulpen seharga y rupiah. Jika total belanjaannya Rp29.000 dan harga 1 buku Rp5.000, maka harga 1 pulpen (y) adalah...",
+                options: [
+                    "A. Rp5.000",
+                    "B. Rp6.000",
+                    "C. Rp7.000",
+                    "D. Rp7.500",
+                    "E. Rp8.000"
+                ],
+                answer: 2,
+                explanation: "3x + 2y = 29000 ⇒ 3(5000) + 2y = 29000 ⇒ 15000 + 2y = 29000 ⇒ 2y = 14000 ⇒ y = Rp7.000."
+            }
+        ];
+
+        let currentIdx = 0;
+        let userAnswers = new Array(algebraQuestions.length).fill(null);
+        let isQuizSubmitted = false;
+        let lastCalculatedScore = 0;
+
+        function renderNavGrid() {
+            const grid = document.getElementById('questionNavGrid');
+            grid.innerHTML = '';
+            algebraQuestions.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.innerText = idx + 1;
+                let baseClass = 'h-9 rounded-xl border-2 border-snoopyink text-xs font-extrabold transition ';
+
+                if (idx === currentIdx) {
+                    baseClass += 'ring-2 ring-pinkmain ring-offset-1 ';
+                }
+
+                if (isQuizSubmitted) {
+                    if (userAnswers[idx] === item.answer) {
+                        baseClass += 'bg-emerald-300 text-snoopyink';
+                    } else {
+                        baseClass += 'bg-pinkmain text-white';
+                    }
+                } else if (userAnswers[idx] !== null) {
+                    baseClass += 'bg-pinksoft text-pinkdark';
+                } else {
+                    baseClass += 'bg-white text-snoopyink hover:bg-pink-50';
+                }
+
+                btn.className = baseClass;
+                btn.onclick = () => {
+                    currentIdx = idx;
+                    renderCurrentQuestion();
+                };
+                grid.appendChild(btn);
+            });
+
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answeredCounter').innerText = `Terjawab: ${answeredCount} / ${algebraQuestions.length}`;
+        }
+
+        function renderCurrentQuestion() {
+            const qObj = algebraQuestions[currentIdx];
+            document.getElementById('qNumberBadge').innerText = `Soal No. ${currentIdx + 1} dari ${algebraQuestions.length}`;
+            document.getElementById('qCategoryBadge').innerText = qObj.category;
+            document.getElementById('qPromptText').innerText = qObj.q;
+
+            const optionsList = document.getElementById('qOptionsList');
+            optionsList.innerHTML = '';
+
+            qObj.options.forEach((opt, optIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.innerText = opt;
+
+                let optClass = 'w-full text-left p-3.5 rounded-2xl border-2 border-snoopyink text-sm font-semibold transition ';
+
+                if (isQuizSubmitted) {
+                    if (optIdx === qObj.answer) {
+                        optClass += 'bg-emerald-200 text-snoopyink font-extrabold';
+                    } else if (userAnswers[currentIdx] === optIdx && optIdx !== qObj.answer) {
+                        optClass += 'bg-rose-200 text-rose-950 line-through';
+                    } else {
+                        optClass += 'bg-white text-gray-500 opacity-75';
+                    }
+                } else {
+                    if (userAnswers[currentIdx] === optIdx) {
+                        optClass += 'bg-pinksoft text-pinkdark shadow-[3px_3px_0px_#24141B]';
+                    } else {
+                        optClass += 'bg-white text-snoopyink hover:bg-pinkbg';
+                    }
+                }
+
+                btn.className = optClass;
+                btn.onclick = () => {
+                    if (isQuizSubmitted) return;
+                    playClickSound("F5");
+                    userAnswers[currentIdx] = optIdx;
+                    renderCurrentQuestion();
+                    renderNavGrid();
+                };
+                optionsList.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('qExplanationBox');
+            if (isQuizSubmitted) {
+                expBox.classList.remove('hidden');
+                document.getElementById('qExplanationText').innerText = qObj.explanation;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            document.getElementById('btnPrevQ').disabled = currentIdx === 0;
+            document.getElementById('btnNextQ').disabled = currentIdx === algebraQuestions.length - 1;
+            renderNavGrid();
+        }
+
+        function navigateQuestion(step) {
+            const target = currentIdx + step;
+            if (target >= 0 && target < algebraQuestions.length) {
+                currentIdx = target;
+                playClickSound("C5");
+                renderCurrentQuestion();
+            }
+        }
+
+        function submitAllQuiz() {
+            isQuizSubmitted = true;
+            playClickSound("A5");
+
+            let correct = 0;
+            algebraQuestions.forEach((item, idx) => {
+                if (userAnswers[idx] === item.answer) correct++;
+            });
+
+            const score = Math.round((correct / algebraQuestions.length) * 100);
+            lastCalculatedScore = score;
+
+            document.getElementById('finalScoreValue').innerText = score;
+            document.getElementById('finalCorrectCount').innerText = `${correct}/${algebraQuestions.length}`;
+
+            const headline = document.getElementById('resultHeadline');
+            const msg = document.getElementById('resultMessage');
+            if (score >= 80) {
+                headline.innerText = "🩷 Snoopy Pink Bangga Banget!";
+                msg.innerText = "Kamu menguasai materi aljabar dengan sangat baik! Yuk lanjutkan ke refleksi diri.";
+            } else if (score >= 60) {
+                headline.innerText = "🎀 Bagus! Sudah Cukup Mantap!";
+                msg.innerText = "Kamu sudah memahami dasar aljabar. Cek kembali pembahasan nomor yang masih keliru ya!";
+            } else {
+                headline.innerText = "📖 Yuk Review Materinya Lagi!";
+                msg.innerText = "Buka kembali tab Materi Lengkap & Contoh Soal, lalu coba ulangi latihannya.";
+            }
+
+            const banner = document.getElementById('quizResultBanner');
+            banner.classList.remove('hidden');
+            renderCurrentQuestion();
+            banner.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            isQuizSubmitted = false;
+            currentIdx = 0;
+            userAnswers = new Array(algebraQuestions.length).fill(null);
+            document.getElementById('quizResultBanner').classList.add('hidden');
+            renderCurrentQuestion();
+        }
+
+        let chosenMood = "🩷 Sangat Paham & Mantap!";
+        function pickMood(btn, label) {
+            chosenMood = label;
+            playClickSound("E5");
+            document.querySelectorAll('.mood-option').forEach(b => {
+                b.classList.remove('bg-pinksoft');
+                b.classList.add('bg-white');
+            });
+            btn.classList.remove('bg-white');
+            btn.classList.add('bg-pinksoft');
+        }
+
+        function createReflectionSummary() {
+            playClickSound("G5");
+            document.getElementById('resName').innerText = document.getElementById('refName').value.trim() || "Sahabat Snoopy Pink";
+            document.getElementById('resMood').innerText = chosenMood;
+            document.getElementById('resEasy').innerText = document.getElementById('refEasy').value.trim() || "Menyederhanakan suku sejenis & persamaan linear.";
+            document.getElementById('resTakeaway').innerText = document.getElementById('refTakeaway').value.trim() || "Pemfaktoran dan identitas selisih dua kuadrat.";
+            document.getElementById('refScoreShow').innerText = isQuizSubmitted ? `${lastCalculatedScore} / 100` : 'Belum Dikerjakan';
+
+            document.getElementById('reflectionOutput').classList.remove('hidden');
+        }
+
+        window.onload = function() {
+            renderCurrentQuestion();
+        };
+    </script>
+</body>
+</html>
